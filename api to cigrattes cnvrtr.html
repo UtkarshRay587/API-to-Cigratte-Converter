@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQI to Cigarettes Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    .links {
+      margin-top: 20px;
+    }
+
+    .links a {
+      display: inline-block;
+      margin: 5px;
+      padding: 10px 15px;
+      background-color: #FF0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      background-color: #cc0000;
+    }
+
+    .how-it-works {
+      margin-top: 30px;
+      text-align: left;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>AQI to Cigarettes Calculator</h1>
+  <input type="number" id="aqi" placeholder="Enter AQI">
+  <input type="number" id="hours" placeholder="Hours exposed">
+  <br>
+  <button onclick="calculateCigarettes()">Calculate</button>
+  <div class="result" id="result"></div>
+  
+  <div class="links">
+    <a href="https://www.youtube.com/@Pro444yt" target="_blank">Subscribe Pro444yt</a>
+    <a href="https://www.youtube.com/@ClipSplitterWorld" target="_blank">Subscribe ClipSplitterWorld</a>
+  </div>
+
+  <div class="how-it-works">
+    <h3>How does it work?</h3>
+    <ol>
+      <li><strong>Convert AQI to PM2.5:</strong> This calculates the concentration of fine particles in the air (µg/m³) using standard AQI formulas.</li>
+      <li><strong>PM2.5 to Cigarettes:</strong> Research shows that a 24-hour exposure to 22 µg/m³ of PM2.5 ≈ 1 cigarette. We divide the concentration by 22 and 24, then multiply by hours exposed.</li>
+      <li><strong>Round Result:</strong> The final number is rounded to the nearest integer. This is an estimate since different pollutants affect health differently.</li>
+    </ol>
+    <p>Note: This is a rough health estimate. For more info, check the research behind AQI and PM2.5.</p>
+  </div>
+</div>
+
+<script>
+  function calculateCigarettes() {
+    const aqi = parseFloat(document.getElementById('aqi').value);
+    const hours = parseFloat(document.getElementById('hours').value);
+
+    if (isNaN(aqi) || isNaN(hours) || aqi <= 0 || hours <= 0) {
+      document.getElementById('result').innerText = "Please enter valid positive numbers.";
+      return;
+    }
+
+    // Convert AQI to PM2.5
+    let pm25;
+    if (aqi <= 50) {
+      pm25 = aqi * (12/50);
+    } else if (aqi <= 100) {
+      pm25 = 12 + (aqi - 50) * (12/50);
+    } else if (aqi <= 150) {
+      pm25 = 35.4 + (aqi - 100) * (12/50);
+    } else if (aqi <= 200) {
+      pm25 = 55.4 + (aqi - 150) * (15/50);
+    } else if (aqi <= 300) {
+      pm25 = 150.4 + (aqi - 200) * (50/100);
+    } else if (aqi <= 400) {
+      pm25 = 250.4 + (aqi - 300) * (50/100);
+    } else {
+      pm25 = 350.4 + (aqi - 400) * (50/100);
+    }
+
+    // Convert PM2.5 to cigarettes
+    const cigarettes = Math.round((pm25 / 22 / 24) * hours);
+
+    document.getElementById('result').innerText = `Exposure to AQI ${aqi} for ${hours} hours ≈ ${cigarettes} cigarette(s)`;
+  }
+</script>
+
+</body>
+</html>
